@@ -1,35 +1,94 @@
-# Gradle files
-.gradle/
-build/
-.kotlin/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCPE FREE MODS HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1510;color:white;font-family:Arial}
+header{text-align:center;padding:35px 15px;
+background:linear-gradient(135deg,#124b29,#07140c)}
+h1{color:#67ff91}
+header p{color:#d1e8d8}
+input{width:90%;max-width:450px;padding:14px;
+border:0;border-radius:12px;margin-top:15px}
+nav{display:flex;justify-content:center;gap:18px;
+padding:17px;background:#17291d;flex-wrap:wrap}
+nav a{color:#7dff9e;text-decoration:none}
+main{padding:20px;max-width:1100px;margin:auto}
+h2{color:#7dff9e}
+.grid{display:grid;grid-template-columns:
+repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#1b3022;padding:20px;
+border-radius:15px;border:1px solid #315c3d}
+.card h3{color:#8dffad}
+.card p{color:#c7d9cc}
+.btn{display:inline-block;background:#65e987;
+color:#07140b;padding:11px 15px;
+border-radius:8px;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:25px;color:#a9b9ad}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 MCPE FREE MODS HUB</h1>
+<p>Free Minecraft Bedrock Add-ons & Maps</p>
+<input id="search" placeholder="🔍 Search free add-ons..."
+oninput="render()">
+</header>
 
-# Local configuration file (sdk path, etc)
-local.properties
+<nav>
+<a href="#mods">All Add-ons</a>
+<a href="#about">About</a>
+</nav>
 
-# Log/OS Files
-*.log
+<main>
+<h2 id="mods">🔥 Free MCPE Downloads</h2>
+<div class="grid" id="list"></div>
+<section id="about">
+<h2>About MCPE Hub</h2>
+<p>A free discovery website for Minecraft
+Pocket Edition and Bedrock players.</p>
+</section>
+</main>
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+<footer>
+© 2026 MCPE FREE MODS HUB
+<br>Fan-made website. Not affiliated with Mojang.
+</footer>
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+<script>
+const packs=[
+["Texture Packs","Beautiful textures",
+"https://mcpedl.com/category/texture-packs/"],
+["Shaders","World visual effects",
+"https://mcpedl.com/category/shaders/"],
+["Maps","Explore new worlds",
+"https://mcpedl.com/category/maps/"],
+["Furniture","Decorate your builds",
+"https://mcpedl.com/category/mods/"],
+["Animals","Discover new creatures",
+"https://mcpedl.com/category/mods/"],
+["Survival","Survival add-ons",
+"https://mcpedl.com/category/mods/"],
+["Skins","New player skins",
+"https://mcpedl.com/category/skins/"]
+];
 
-# Keystore files
-*.jks
-*.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
-*.hprof
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let result=packs.filter(p=>p[0].toLowerCase().includes(q));
+document.getElementById("list").innerHTML=
+result.map(p=>`
+<div class="card">
+<h3>⛏ ${p[0]}</h3>
+<p>${p[1]}</p>
+<a class="btn" href="${p[2]}" target="_blank"
+rel="noopener">EXPLORE FREE</a>
+</div>`).join("")||"<p>No category found.</p>";
+}
+render();
+</script>
+</body>
+</html>
